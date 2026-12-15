@@ -1,0 +1,29 @@
+http:
+  routers:
+    migration-http:
+      entryPoints:
+        - http
+      rule: "Host(`migration.86.38.205.142.nip.io`)"
+      middlewares:
+        - migration-redirect-https
+      service: migration-svc
+
+    migration:
+      entryPoints:
+        - https
+      rule: "Host(`migration.86.38.205.142.nip.io`)"
+      service: migration-svc
+      tls:
+        certResolver: letsencrypt
+
+  middlewares:
+    migration-redirect-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  services:
+    migration-svc:
+      loadBalancer:
+        servers:
+          - url: "http://migration_technological:80"

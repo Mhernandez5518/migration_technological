@@ -32,4 +32,4 @@ jobs:
       - name: Deploy on VPS
         run: |
           ssh ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} \
-            "cd /var/www/migration_technological && git fetch origin main && git reset --hard origin/main && docker compose up -d --build && docker image prune -f"
+            "cd /var/www/migration_technological && git fetch origin main && git reset --hard origin/main && docker compose up -d --build && install -m 644 traefik/migration.yaml /data/coolify/proxy/dynamic/migration.yaml && docker image prune -f"
